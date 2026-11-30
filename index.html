@@ -76,9 +76,7 @@
   .slot {
     position: absolute;
     width: 260px;
-    transition: transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1),
-                opacity 0.55s cubic-bezier(0.25, 0.1, 0.25, 1),
-                filter 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
   }
   .slot.prev {
@@ -209,7 +207,6 @@
     letter-spacing: 0.5px;
   }
   .hidden { display: none !important; }
-  .slot.fading { opacity: 0; transition: opacity 0.2s; }
   @media (min-width: 600px) {
     .slot { width: 300px; }
     .carousel-wrap { height: 460px; }
@@ -290,14 +287,9 @@ function show(index) {
   const prevIndex = (current - 1 + items.length) % items.length;
   const nextIndex = (current + 1) % items.length;
 
-  // Soft fade
-  [slotPrev, slotCurrent, slotNext].forEach(s => s.classList.add('fading'));
-  setTimeout(() => {
-    slotPrev.innerHTML = createCard(items[prevIndex], false);
-    slotCurrent.innerHTML = createCard(items[current], true);
-    slotNext.innerHTML = createCard(items[nextIndex], false);
-    [slotPrev, slotCurrent, slotNext].forEach(s => s.classList.remove('fading'));
-  }, 180);
+  slotPrev.innerHTML = createCard(items[prevIndex], false);
+  slotCurrent.innerHTML = createCard(items[current], true);
+  slotNext.innerHTML = createCard(items[nextIndex], false);
 
   // Dots
   dotsEl.innerHTML = items.map((_, i) => 
