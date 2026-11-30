@@ -173,12 +173,25 @@
     color: #444;
     font-style: italic;
   }
-  .counter {
-    margin-top: 16px;
-    font-size: 0.8rem;
-    color: #999;
-    letter-spacing: 1px;
-    text-align: center;
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    max-width: 280px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .dot.active {
+    background: #333;
+    transform: scale(1.35);
   }
   .empty {
     text-align: center;
@@ -216,7 +229,7 @@
     </div>
   </div>
   <div class="empty hidden" id="empty">Список пуст</div>
-  <div class="counter" id="counter"></div>
+  <div class="dots" id="dots"></div>
   <p class="hint">свайп · стрелки · тап по центру — перевернуть</p>
 
 <script>
@@ -228,7 +241,7 @@ const slotPrev = document.getElementById('slotPrev');
 const slotCurrent = document.getElementById('slotCurrent');
 const slotNext = document.getElementById('slotNext');
 const emptyEl = document.getElementById('empty');
-const counterEl = document.getElementById('counter');
+const dotsEl = document.getElementById('dots');
 const carouselWrap = document.getElementById('carouselWrap');
 const catBtns = document.querySelectorAll('.cat-btn');
 
@@ -264,7 +277,7 @@ function show(index) {
   if (items.length === 0) {
     carouselWrap.classList.add('hidden');
     emptyEl.classList.remove('hidden');
-    counterEl.textContent = '';
+    dotsEl.innerHTML = '';
     return;
   }
   carouselWrap.classList.remove('hidden');
@@ -278,7 +291,13 @@ function show(index) {
   slotCurrent.innerHTML = createCard(items[current], true);
   slotNext.innerHTML = createCard(items[nextIndex], false);
 
-  counterEl.textContent = `${current + 1} / ${items.length}`;
+  // Dots
+  dotsEl.innerHTML = items.map((_, i) => 
+    `<div class="dot${i === current ? ' active' : ''}" data-index="${i}"></div>`
+  ).join('');
+  dotsEl.querySelectorAll('.dot').forEach(dot => {
+    dot.addEventListener('click', () => show(+dot.dataset.index));
+  });
 
   // Flip only on center card
   const centerCard = slotCurrent.querySelector('.polaroid');
