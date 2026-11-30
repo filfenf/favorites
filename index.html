@@ -15,11 +15,12 @@
     touch-action: pan-y;
   }
   body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    justify-items: center;
+    align-content: start;
     padding: 16px 16px 30px;
+    gap: 0;
   }
   h1 {
     font-weight: 300;
@@ -30,10 +31,10 @@
     text-align: center;
   }
   .categories {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, auto));
     gap: 8px;
     margin-bottom: 20px;
-    flex-wrap: wrap;
     justify-content: center;
   }
   .cat-btn {
@@ -54,11 +55,10 @@
   .viewer {
     width: 100%;
     max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1;
-    justify-content: center;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-content: center;
   }
   .polaroid {
     width: 100%;
