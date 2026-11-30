@@ -195,50 +195,7 @@
   <p class="hint">свайп · стрелки · тап — перевернуть</p>
 
 <script>
-const categories = {
-  anime: [
-    {
-      img: "images/227773d9-5784-4abf-8a7b-656183d1a44b.jpg",
-      title: "Унесённые призраками",
-      year: "2001",
-      review: "Волшебный мир, который навсегда остаётся в сердце. Каждый кадр — как картина."
-    },
-    {
-      img: "images/4624035a-e008-488b-b480-3895139fb3f2.jpg",
-      title: "Твоё имя",
-      year: "2016",
-      review: "История о связи, которая сильнее времени и расстояния. Слёзы и улыбка одновременно."
-    },
-    {
-      img: "images/597a8fc1-443c-4578-8be8-aff0ed6f893f.jpg",
-      title: "Атака титанов",
-      year: "2013",
-      review: "Эпично, жестоко и глубоко. Один из самых сильных сериалов, что я видел."
-    },
-    {
-      img: "images/64549a19-94b0-40c0-9843-068e638e399f.jpg",
-      title: "Принцесса Мононоке",
-      year: "1997",
-      review: "О природе, людях и балансе. Глубоко и красиво."
-    },
-    {
-      img: "images/64359df6-bf6c-44cc-b280-b0dac316d8ac.jpg",
-      title: "Дитя погоды",
-      year: "2019",
-      review: "Дождь, любовь и жертва. Shinkai снова удивил атмосферой."
-    },
-    {
-      img: "images/fe94604e-6fae-4240-bb00-231f209df965.jpg",
-      title: "Ходячий замок Хаула",
-      year: "2004",
-      review: "Магия, свобода и любовь. Один из любимых Ghibli."
-    }
-  ],
-  movies: [],
-  series: [],
-  empty: []
-};
-
+let categories = {};
 let currentCat = 'anime';
 let current = 0;
 
@@ -332,8 +289,18 @@ polaroid.addEventListener('click', (e) => {
   }
 });
 
-// Init
-show(0);
+// Load data
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    categories = data;
+    show(0);
+  })
+  .catch(err => {
+    console.error(err);
+    emptyEl.textContent = 'Ошибка загрузки данных';
+    emptyEl.classList.remove('hidden');
+  });
 </script>
 </body>
 </html>
