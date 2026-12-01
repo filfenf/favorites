@@ -247,7 +247,38 @@
       "review": "Это работа Наоко Ямады. Сначала посмотри Эуфониум."
     }
   ],
-  "movies": [],
+  "movies": [
+    {
+      "img": "images/nachalo.jpg",
+      "title": "Начало",
+      "year": "2010",
+      "review": "Про идею"
+    },
+    {
+      "img": "images/interstellar.jpg",
+      "title": "Интерстеллар",
+      "year": "2014",
+      "review": "Про любовь"
+    },
+    {
+      "img": "images/odyssey.jpg",
+      "title": "Одиссея",
+      "year": "2026",
+      "review": "Про наше время"
+    },
+    {
+      "img": "images/vlastelin-kolec.jpg",
+      "title": "Трилогия Властелин Колец",
+      "year": "2001-2003",
+      "review": "Комментарии излишни"
+    },
+    {
+      "img": "images/marsianin.jpg",
+      "title": "Марсианин",
+      "year": "2015",
+      "review": "Про картошку на Марсе"
+    }
+  ],
   "series": [],
   "empty": []
 }
