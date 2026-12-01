@@ -59,6 +59,15 @@
     color: #fff;
     border-color: #333;
   }
+  .cat-desc {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #777;
+    margin: -8px 16px 18px;
+    max-width: 460px;
+    line-height: 1.35;
+    min-height: 2.4em;
+  }
   .carousel-wrap {
     width: 100%;
     max-width: 100vw;
@@ -221,6 +230,7 @@
     <button class="cat-btn" data-cat="series">Сериалы</button>
     <button class="cat-btn" data-cat="empty">Нулевой</button>
   </div>
+  <p class="cat-desc" id="catDesc">Личное избранное аниме</p>
   <div class="carousel-wrap" id="carouselWrap">
     <div class="carousel" id="carousel">
       <div class="slot prev" id="slotPrev"></div>
@@ -311,12 +321,22 @@ function show(index) {
 function next() { show(current + 1); }
 function prev() { show(current - 1); }
 
+const descriptions = {
+  anime: 'Личное избранное аниме',
+  movies: 'Любимые фильмы',
+  series: 'Сериалы, которые стоит посмотреть',
+  empty: 'То, что лучше не смотреть'
+};
+
+const catDesc = document.getElementById('catDesc');
+
 function switchCat(cat) {
   currentCat = cat;
   current = 0;
   catBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.cat === cat);
   });
+  catDesc.textContent = descriptions[cat] || '';
   show(0);
 }
 
