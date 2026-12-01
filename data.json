@@ -309,6 +309,19 @@
       "review": "Про Индию"
     }
   ],
-  "series": [],
+  "series": [
+    {
+      "img": "images/vo-vse-tyazhkie.jpg",
+      "title": "Во все тяжкие",
+      "year": "2008-2013",
+      "review": ""
+    },
+    {
+      "img": "images/klinika.jpg",
+      "title": "Клиника",
+      "year": "2001-2009",
+      "review": ""
+    }
+  ],
   "empty": []
 }
