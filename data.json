@@ -277,6 +277,36 @@
       "title": "Марсианин",
       "year": "2015",
       "review": "Про картошку на Марсе"
+    },
+    {
+      "img": "images/pyatyi-element.jpg",
+      "title": "Пятый элемент",
+      "year": "1997",
+      "review": "Про любовь"
+    },
+    {
+      "img": "images/beguschiy-po-lezviyu-1982.jpg",
+      "title": "Бегущий по лезвию",
+      "year": "1982",
+      "review": "Про киберпанк"
+    },
+    {
+      "img": "images/beguschiy-po-lezviyu-2049.jpg",
+      "title": "Бегущий по лезвию 2049",
+      "year": "2017",
+      "review": "Про киберпанк"
+    },
+    {
+      "img": "images/khatiko.jpg",
+      "title": "Хатико",
+      "year": "2009",
+      "review": "Что ты хочешь узнать?"
+    },
+    {
+      "img": "images/millioner-iz-truschob.jpg",
+      "title": "Миллионер из Трущоб",
+      "year": "2008",
+      "review": "Про Индию"
     }
   ],
   "series": [],
