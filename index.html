@@ -230,6 +230,43 @@
     text-align: center;
     letter-spacing: 0.5px;
   }
+  .copy-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 0.75rem;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: #999; color: #333; }
+  body.theme-zero .copy-btn {
+    border-color: #555;
+    color: #aaa;
+  }
+  body.theme-zero .copy-btn:hover { border-color: #888; color: #fff; }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #333;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  body.theme-zero .toast { background: #c00; }
   .hidden { display: none !important; }
 
   /* Нулевая тема */
@@ -340,6 +377,8 @@
   <div class="empty hidden" id="empty">Список пуст</div>
   <div class="counter" id="counter"></div>
   <p class="hint">свайп · стрелки · тап по центру — перевернуть</p>
+  <button class="copy-btn" id="copyBtn">Скопировать карточку</button>
+  <div class="toast" id="toast">Скопировано</div>
 
 <script>
 let categories = {};
@@ -511,6 +550,65 @@ fetch('data.json')
     emptyEl.textContent = 'Ошибка загрузки данных';
     emptyEl.classList.remove('hidden');
   });
+
+// Copy front of polaroid to clipboard
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const items = getItems();
+  if (!items.length) return;
+  const item = items[current];
+  const toast = document.getElementById('toast');
+
+  try {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = item.img;
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+
+    const canvas = document.createElement('canvas');
+    const w = 600, h = 780;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    // White polaroid background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+
+    // Photo area
+    const photoX = 40, photoY = 40, photoW = 520, photoH = 390;
+    ctx.drawImage(img, photoX, photoY, photoW, photoH);
+
+    // Title
+    ctx.fillStyle = '#222';
+    ctx.font = 'bold 28px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(item.title, w/2, 500);
+
+    // Year
+    ctx.fillStyle = '#888';
+    ctx.font = '20px Georgia, serif';
+    ctx.fillText(item.year, w/2, 540);
+
+    canvas.toBlob(async (blob) => {
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1800);
+      } catch (e) {
+        toast.textContent = 'Не удалось скопировать';
+        toast.classList.add('show');
+        setTimeout(() => { toast.classList.remove('show'); toast.textContent = 'Скопировано'; }, 2000);
+      }
+    }, 'image/png');
+  } catch (e) {
+    toast.textContent = 'Ошибка загрузки';
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); toast.textContent = 'Скопировано'; }, 2000);
+  }
+});
+
 </script>
 </body>
 </html>
