@@ -89,6 +89,13 @@
     transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
   }
+  .slot.current .polaroid {
+    animation: fadeIn 0.5s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
   .slot.prev {
     transform: translateX(-72%) scale(0.78);
     filter: blur(3px) brightness(0.85);
@@ -479,7 +486,9 @@ fetch('data.json')
   .then(r => r.json())
   .then(data => {
     categories = data;
-    show(0);
+    const items = getItems();
+    const randomIndex = items.length ? Math.floor(Math.random() * items.length) : 0;
+    show(randomIndex);
   })
   .catch(err => {
     console.error(err);
