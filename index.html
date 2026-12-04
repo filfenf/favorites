@@ -565,17 +565,17 @@ document.getElementById('copyBtn').addEventListener('click', async () => {
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
 
     const canvas = document.createElement('canvas');
-    const w = 640, h = 820;
+    const w = 640, h = 740;
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
 
-    // Polaroid white background with slight shadow feel
+    // Polaroid white background
     ctx.fillStyle = '#fdfdfd';
     ctx.fillRect(0, 0, w, h);
 
     // Photo area (cover fit)
-    const photoX = 36, photoY = 36, photoW = 568, photoH = 500;
+    const photoX = 36, photoY = 36, photoW = 568, photoH = 480;
     const imgRatio = img.width / img.height;
     const boxRatio = photoW / photoH;
     let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -590,16 +590,16 @@ document.getElementById('copyBtn').addEventListener('click', async () => {
 
     // Title
     ctx.fillStyle = '#1a1a1a';
-    ctx.font = '600 32px Georgia, serif';
+    ctx.font = '600 30px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const titleY = 600;
+    const titleY = 560;
     ctx.fillText(item.title, w/2, titleY);
 
     // Year
     ctx.fillStyle = '#777';
-    ctx.font = '22px Georgia, serif';
-    ctx.fillText(item.year, w/2, titleY + 42);
+    ctx.font = '20px Georgia, serif';
+    ctx.fillText(item.year, w/2, titleY + 38);
 
     canvas.toBlob(async (blob) => {
       try {
