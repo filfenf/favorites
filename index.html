@@ -26,12 +26,18 @@
   }
   h1 {
     font-weight: 300;
-    letter-spacing: 3px;
-    font-size: 1.3rem;
-    color: #5a5a5a;
-    margin-bottom: 12px;
+    letter-spacing: 6px;
+    font-size: 1.5rem;
+    color: #4a4a4a;
+    margin-bottom: 16px;
     text-align: center;
     padding: 0 12px;
+    font-family: "Georgia", "Times New Roman", serif;
+    text-shadow: 0 0 12px rgba(0,0,0,0.08);
+  }
+  body.theme-zero h1 {
+    color: #ff5555;
+    text-shadow: 0 0 18px rgba(255,60,60,0.45);
   }
   .categories {
     display: flex;
@@ -408,6 +414,7 @@ function show(index) {
       centerCard.classList.toggle('flipped');
     });
   }
+  saveState();
 }
 
 function next() { show(current + 1); }
@@ -424,8 +431,8 @@ const descriptions = {
 
 const catDesc = document.getElementById('catDesc');
 
-function switchCat(cat) {
-  if (cat === currentCat) return;
+function switchCat(cat, restoreIndex = null) {
+  if (cat === currentCat && restoreIndex === null) return;
   currentCat = cat;
   current = 0;
   delete shuffled[cat];
@@ -435,14 +442,25 @@ function switchCat(cat) {
   catDesc.textContent = descriptions[cat] || '';
   document.body.classList.toggle('theme-zero', cat === 'empty');
   
-  // Soft fade transition
   const wrap = document.getElementById('carouselWrap');
   wrap.style.opacity = '0';
   wrap.style.transition = 'opacity 0.25s ease';
   setTimeout(() => {
-    show(0);
+    const items = getItems();
+    const idx = restoreIndex !== null ? Math.min(restoreIndex, items.length - 1) : 0;
+    show(Math.max(0, idx));
     wrap.style.opacity = '1';
+    saveState();
   }, 180);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('favorites_state', JSON.stringify({
+      cat: currentCat,
+      index: current
+    }));
+  } catch(e) {}
 }
 
 catBtns.forEach(btn => {
@@ -484,9 +502,15 @@ fetch('data.json')
   .then(r => r.json())
   .then(data => {
     categories = data;
-    const items = getItems();
-    const randomIndex = items.length ? Math.floor(Math.random() * items.length) : 0;
-    show(randomIndex);
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('favorites_state')); } catch(e) {}
+    if (saved && saved.cat && categories[saved.cat]) {
+      switchCat(saved.cat, saved.index || 0);
+    } else {
+      const items = getItems();
+      const randomIndex = items.length ? Math.floor(Math.random() * items.length) : 0;
+      show(randomIndex);
+    }
   })
   .catch(err => {
     console.error(err);
