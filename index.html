@@ -424,7 +424,6 @@ function show(index) {
       centerCard.classList.toggle('flipped');
     });
   }
-  saveState();
 }
 
 function next() { show(current + 1); }
@@ -460,18 +459,9 @@ function switchCat(cat, restoreIndex = null) {
     const idx = restoreIndex !== null ? Math.min(restoreIndex, items.length - 1) : 0;
     show(Math.max(0, idx));
     wrap.style.opacity = '1';
-    saveState();
-  }, 180);
+    }, 180);
 }
 
-function saveState() {
-  try {
-    localStorage.setItem('favorites_state', JSON.stringify({
-      cat: currentCat,
-      index: current
-    }));
-  } catch(e) {}
-}
 
 catBtns.forEach(btn => {
   btn.addEventListener('click', () => switchCat(btn.dataset.cat));
@@ -512,15 +502,9 @@ fetch('data.json')
   .then(r => r.json())
   .then(data => {
     categories = data;
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('favorites_state')); } catch(e) {}
-    if (saved && saved.cat && categories[saved.cat]) {
-      switchCat(saved.cat, saved.index || 0);
-    } else {
-      const items = getItems();
-      const randomIndex = items.length ? Math.floor(Math.random() * items.length) : 0;
-      show(randomIndex);
-    }
+    const items = getItems();
+    const randomIndex = items.length ? Math.floor(Math.random() * items.length) : 0;
+    show(randomIndex);
   })
   .catch(err => {
     console.error(err);
