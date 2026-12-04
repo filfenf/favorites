@@ -222,10 +222,10 @@
     font-size: 0.7rem;
     padding: 3px 8px;
     border-radius: 12px;
-    background: #eee;
-    color: #555;
+    color: #fff;
     font-family: system-ui, sans-serif;
     font-style: normal;
+    font-weight: 500;
   }
   .review {
     font-family: Georgia, serif;
@@ -418,9 +418,11 @@ function renderTagFilters() {
     container.innerHTML = '';
     return;
   }
-  container.innerHTML = tags.map(tag => 
-    `<button class="tag-filter${tag === activeTag ? ' active' : ''}" data-tag="${tag}">${tag}</button>`
-  ).join('');
+  container.innerHTML = tags.map(tag => {
+    const color = tagColors[tag] || '#333';
+    const isActive = tag === activeTag;
+    return `<button class="tag-filter${isActive ? ' active' : ''}" data-tag="${tag}" style="border-color:${color};color:${isActive ? '#fff' : color};background:${isActive ? color : 'transparent'}">${tag}</button>`;
+  }).join('');
   container.querySelectorAll('.tag-filter').forEach(btn => {
     btn.addEventListener('click', () => {
       const tag = btn.dataset.tag;
@@ -453,7 +455,7 @@ function createCard(item, isCurrent) {
         </div>
         <div class="back">
           <div class="review">${item.review || ''}</div>
-          <div class="tags">${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="tags">${(item.tags || []).map(t => `<span class="tag" style="background:${tagColors[t] || '#eee'};color:#fff">${t}</span>`).join('')}</div>
         </div>
       </div>
     </div>
@@ -505,6 +507,39 @@ const descriptions = {
   series: 'Сериалы, которые стоит посмотреть',
   empty: 'То, что лучше не смотреть'
 };
+
+const tagColors = {
+  "sci-fi": "#4a90d9",
+  "бунтарство": "#e74c3c",
+  "война": "#8b4513",
+  "гибли": "#2ecc71",
+  "деградация": "#c0392b",
+  "детектив": "#34495e",
+  "драма": "#9b59b6",
+  "думать": "#3498db",
+  "игра": "#f39c12",
+  "интриги": "#8e44ad",
+  "киберпанк": "#00bcd4",
+  "комедия": "#f1c40f",
+  "красиво": "#e91e63",
+  "любовь": "#e74c3c",
+  "меха": "#607d8b",
+  "музыка": "#1abc9c",
+  "плакать": "#5dade2",
+  "повседневность": "#95a5a6",
+  "приключения": "#27ae60",
+  "романтика": "#ff6b81",
+  "ромком": "#ff9ff3",
+  "смерть": "#2c3e50",
+  "стиль": "#9b59b6",
+  "странное": "#a29bfe",
+  "тёмное": "#2c3e50",
+  "тёплое": "#f39c12",
+  "фэнтези": "#6c5ce7",
+  "эпик": "#d35400",
+  "ямада": "#55efc4"
+};
+
 
 const catDesc = document.getElementById('catDesc');
 
