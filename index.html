@@ -144,6 +144,10 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    background: #eee;
+  }
+  body.theme-zero .front img {
+    background: #111;
   }
   .caption {
     margin-top: 12px;
@@ -359,7 +363,7 @@ function createCard(item, isCurrent) {
       <div class="inner">
         <div class="front">
           <div class="photo-wrap">
-            <img src="${item.img}" alt="${item.title}">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async">
           </div>
           <div class="caption">
             <span class="title">${item.title}</span>
