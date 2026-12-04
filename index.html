@@ -8,10 +8,13 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     min-height: 100vh;
-    background: #f5f0e8;
+    background: linear-gradient(180deg, #f7f3ec 0%, #f0ebe3 100%);
     font-family: system-ui, -apple-system, sans-serif;
     color: #333;
     overflow-x: hidden;
+  }
+  body.theme-zero {
+    background: linear-gradient(180deg, #0a0a0a 0%, #111 100%) !important;
   }
   body {
     display: grid;
@@ -197,25 +200,16 @@
     color: #444;
     font-style: italic;
   }
-  .dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
+  .counter {
     margin-top: 18px;
-    flex-wrap: wrap;
-    max-width: 280px;
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 1px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
   }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ddd;
-    transition: all 0.25s;
-    cursor: pointer;
-  }
-  .dot.active {
-    background: #333;
-    transform: scale(1.35);
+  body.theme-zero .counter {
+    color: #666;
   }
   .empty {
     text-align: center;
@@ -328,7 +322,7 @@
     </div>
   </div>
   <div class="empty hidden" id="empty">Список пуст</div>
-  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter"></div>
   <p class="hint">свайп · стрелки · тап по центру — перевернуть</p>
 
 <script>
@@ -340,7 +334,6 @@ const slotPrev = document.getElementById('slotPrev');
 const slotCurrent = document.getElementById('slotCurrent');
 const slotNext = document.getElementById('slotNext');
 const emptyEl = document.getElementById('empty');
-const dotsEl = document.getElementById('dots');
 const carouselWrap = document.getElementById('carouselWrap');
 const catBtns = document.querySelectorAll('.cat-btn');
 
@@ -404,13 +397,9 @@ function show(index) {
   slotCurrent.innerHTML = createCard(items[current], true);
   slotNext.innerHTML = createCard(items[nextIndex], false);
 
-  // Dots
-  dotsEl.innerHTML = items.map((_, i) => 
-    `<div class="dot${i === current ? ' active' : ''}" data-index="${i}"></div>`
-  ).join('');
-  dotsEl.querySelectorAll('.dot').forEach(dot => {
-    dot.addEventListener('click', () => show(+dot.dataset.index));
-  });
+  // Counter
+  const counterEl = document.getElementById('counter');
+  counterEl.textContent = items.length ? `${current + 1} / ${items.length}` : '';
 
   // Flip only on center card
   const centerCard = slotCurrent.querySelector('.polaroid');
@@ -436,6 +425,7 @@ const descriptions = {
 const catDesc = document.getElementById('catDesc');
 
 function switchCat(cat) {
+  if (cat === currentCat) return;
   currentCat = cat;
   current = 0;
   delete shuffled[cat];
@@ -444,7 +434,15 @@ function switchCat(cat) {
   });
   catDesc.textContent = descriptions[cat] || '';
   document.body.classList.toggle('theme-zero', cat === 'empty');
-  show(0);
+  
+  // Soft fade transition
+  const wrap = document.getElementById('carouselWrap');
+  wrap.style.opacity = '0';
+  wrap.style.transition = 'opacity 0.25s ease';
+  setTimeout(() => {
+    show(0);
+    wrap.style.opacity = '1';
+  }, 180);
 }
 
 catBtns.forEach(btn => {
