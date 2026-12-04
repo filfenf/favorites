@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    min-height: 100%;
+    min-height: 100vh;
     background: #f5f0e8;
     font-family: system-ui, -apple-system, sans-serif;
     color: #333;
@@ -218,9 +218,14 @@
   .hidden { display: none !important; }
 
   /* Нулевая тема */
-  body.theme-zero {
-    background: #0a0a0a;
+  body.theme-zero,
+  body.theme-zero html {
+    background: #000 !important;
     color: #eee;
+    min-height: 100vh;
+  }
+  body.theme-zero {
+    background: #000;
   }
   body.theme-zero h1 {
     color: #ff4444;
@@ -261,8 +266,18 @@
   }
 
   @media (min-width: 600px) {
-    .slot { width: 300px; }
-    .carousel-wrap { height: 460px; }
+    .slot { width: 340px; }
+    .carousel-wrap { height: 520px; }
+  }
+  @media (min-width: 900px) {
+    .slot { width: 400px; }
+    .carousel-wrap { height: 580px; }
+    h1 { font-size: 1.6rem; }
+    .cat-btn { font-size: 0.9rem; padding: 8px 16px; }
+  }
+  @media (min-width: 1200px) {
+    .slot { width: 460px; }
+    .carousel-wrap { height: 640px; }
   }
 </style>
 </head>
