@@ -176,6 +176,22 @@
     text-align: center;
     border: 1px solid #f0ebe3;
   }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #eee;
+    color: #555;
+    font-family: system-ui, sans-serif;
+    font-style: normal;
+  }
   .review {
     font-family: Georgia, serif;
     font-size: 0.9rem;
@@ -252,6 +268,10 @@
   body.theme-zero .back {
     background: #1a1a1a;
     border-color: #333;
+  }
+  body.theme-zero .tag {
+    background: #333;
+    color: #ccc;
   }
   body.theme-zero .review {
     color: #ddd;
@@ -349,7 +369,8 @@ function createCard(item, isCurrent) {
           </div>
         </div>
         <div class="back">
-          <div class="review">${item.review}</div>
+          <div class="tags">${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="review">${item.review || ''}</div>
         </div>
       </div>
     </div>
