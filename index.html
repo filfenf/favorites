@@ -177,56 +177,8 @@
     text-align: center;
     border: 1px solid #f0ebe3;
   }
-  .tag-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-content: center;
-    margin: 0 16px 16px;
-    max-width: 520px;
-    min-height: 28px;
-  }
-  .tag-filter {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 14px;
-    background: transparent;
-    border: 1px solid #ddd;
-    color: #666;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: system-ui, sans-serif;
-  }
-  .tag-filter.active {
-    background: #333;
-    color: #fff;
-    border-color: #333;
-  }
-  body.theme-zero .tag-filter {
-    border-color: #444;
-    color: #aaa;
-  }
-  body.theme-zero .tag-filter.active {
-    background: #c00;
-    color: #fff;
-    border-color: #c00;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-content: center;
-    margin-top: 12px;
-  }
-  .tag {
-    font-size: 0.7rem;
-    padding: 3px 8px;
-    border-radius: 12px;
-    color: #fff;
-    font-family: system-ui, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-  }
+  body.theme-zero
+  body.theme-zero
   .review {
     font-family: Georgia, serif;
     font-size: 0.9rem;
@@ -304,10 +256,7 @@
     background: #1a1a1a;
     border-color: #333;
   }
-  body.theme-zero .tag {
-    background: #333;
-    color: #ccc;
-  }
+  body.theme-zero
   body.theme-zero .review {
     color: #ddd;
   }
@@ -360,7 +309,6 @@
     <button class="cat-btn" data-cat="empty">Нулевой</button>
   </div>
   <p class="cat-desc" id="catDesc">Личное избранное аниме</p>
-  <div class="tag-filters" id="tagFilters"></div>
   <div class="carousel-wrap" id="carouselWrap">
     <div class="carousel" id="carousel">
       <div class="slot prev" id="slotPrev"></div>
@@ -395,47 +343,12 @@ function shuffle(arr) {
 }
 
 let shuffled = {};
-let activeTag = null;
 
 function getItems() {
-  let items = categories[currentCat] || [];
-  if (activeTag) {
-    items = items.filter(item => (item.tags || []).includes(activeTag));
+  if (!shuffled[currentCat]) {
+    shuffled[currentCat] = shuffle(categories[currentCat] || []);
   }
-  if (!shuffled[currentCat + (activeTag || '')]) {
-    shuffled[currentCat + (activeTag || '')] = shuffle(items);
-  }
-  return shuffled[currentCat + (activeTag || '')];
-}
-
-function renderTagFilters() {
-  const items = categories[currentCat] || [];
-  const tagSet = new Set();
-  items.forEach(item => (item.tags || []).forEach(t => tagSet.add(t)));
-  const tags = Array.from(tagSet).sort();
-  const container = document.getElementById('tagFilters');
-  if (!tags.length) {
-    container.innerHTML = '';
-    return;
-  }
-  container.innerHTML = tags.map(tag => {
-    const color = tagColors[tag] || '#333';
-    const isActive = tag === activeTag;
-    return `<button class="tag-filter${isActive ? ' active' : ''}" data-tag="${tag}" style="border-color:${color};color:${isActive ? '#fff' : color};background:${isActive ? color : 'transparent'}">${tag}</button>`;
-  }).join('');
-  container.querySelectorAll('.tag-filter').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tag = btn.dataset.tag;
-      activeTag = (activeTag === tag) ? null : tag;
-      // reset shuffle for this filter
-      Object.keys(shuffled).forEach(k => {
-        if (k.startsWith(currentCat)) delete shuffled[k];
-      });
-      current = 0;
-      renderTagFilters();
-      show(0);
-    });
-  });
+  return shuffled[currentCat];
 }
 
 function createCard(item, isCurrent) {
@@ -455,7 +368,6 @@ function createCard(item, isCurrent) {
         </div>
         <div class="back">
           <div class="review">${item.review || ''}</div>
-          <div class="tags">${(item.tags || []).map(t => `<span class="tag" style="background:${tagColors[t] || '#eee'};color:#fff">${t}</span>`).join('')}</div>
         </div>
       </div>
     </div>
@@ -508,37 +420,6 @@ const descriptions = {
   empty: 'То, что лучше не смотреть'
 };
 
-const tagColors = {
-  "sci-fi": "#4a90d9",
-  "бунтарство": "#e74c3c",
-  "война": "#8b4513",
-  "гибли": "#2ecc71",
-  "деградация": "#c0392b",
-  "детектив": "#34495e",
-  "драма": "#9b59b6",
-  "думать": "#3498db",
-  "игра": "#f39c12",
-  "интриги": "#8e44ad",
-  "киберпанк": "#00bcd4",
-  "комедия": "#f1c40f",
-  "красиво": "#e91e63",
-  "любовь": "#e74c3c",
-  "меха": "#607d8b",
-  "музыка": "#1abc9c",
-  "плакать": "#5dade2",
-  "повседневность": "#95a5a6",
-  "приключения": "#27ae60",
-  "романтика": "#ff6b81",
-  "ромком": "#ff9ff3",
-  "смерть": "#2c3e50",
-  "стиль": "#9b59b6",
-  "странное": "#a29bfe",
-  "тёмное": "#2c3e50",
-  "тёплое": "#f39c12",
-  "фэнтези": "#6c5ce7",
-  "эпик": "#d35400",
-  "ямада": "#55efc4"
-};
 
 
 const catDesc = document.getElementById('catDesc');
@@ -546,17 +427,12 @@ const catDesc = document.getElementById('catDesc');
 function switchCat(cat) {
   currentCat = cat;
   current = 0;
-  activeTag = null;
-  // Reset shuffles
-  Object.keys(shuffled).forEach(k => {
-    if (k.startsWith(cat)) delete shuffled[k];
-  });
+  delete shuffled[cat];
   catBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.cat === cat);
   });
   catDesc.textContent = descriptions[cat] || '';
   document.body.classList.toggle('theme-zero', cat === 'empty');
-  renderTagFilters();
   show(0);
 }
 
@@ -599,7 +475,6 @@ fetch('data.json')
   .then(r => r.json())
   .then(data => {
     categories = data;
-    renderTagFilters();
     show(0);
   })
   .catch(err => {
