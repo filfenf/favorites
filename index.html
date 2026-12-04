@@ -162,6 +162,9 @@
     object-fit: cover;
     display: block;
     background: #eee;
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
   }
   body.theme-zero .front img {
     background: #111;
@@ -622,6 +625,14 @@ document.getElementById('copyBtn').addEventListener('click', async () => {
     toast.textContent = 'Ошибка загрузки';
     toast.classList.add('show');
     setTimeout(() => { toast.classList.remove('show'); toast.textContent = 'Скопировано'; }, 2000);
+  }
+});
+
+
+// Block right-click save on images
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('.polaroid') || e.target.tagName === 'IMG') {
+    e.preventDefault();
   }
 });
 
