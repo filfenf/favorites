@@ -216,6 +216,50 @@
     letter-spacing: 0.5px;
   }
   .hidden { display: none !important; }
+
+  /* Нулевая тема */
+  body.theme-zero {
+    background: #0a0a0a;
+    color: #eee;
+  }
+  body.theme-zero h1 {
+    color: #ff4444;
+  }
+  body.theme-zero .cat-btn {
+    border-color: #444;
+    color: #aaa;
+  }
+  body.theme-zero .cat-btn.active {
+    background: #c00;
+    color: #fff;
+    border-color: #c00;
+  }
+  body.theme-zero .cat-desc {
+    color: #888;
+  }
+  body.theme-zero .caption .title {
+    color: #fff;
+  }
+  body.theme-zero .caption .year {
+    color: #999;
+  }
+  body.theme-zero .back {
+    background: #1a1a1a;
+    border-color: #333;
+  }
+  body.theme-zero .review {
+    color: #ddd;
+  }
+  body.theme-zero .dot {
+    background: #444;
+  }
+  body.theme-zero .dot.active {
+    background: #c00;
+  }
+  body.theme-zero .hint {
+    color: #666;
+  }
+
   @media (min-width: 600px) {
     .slot { width: 300px; }
     .carousel-wrap { height: 460px; }
@@ -255,8 +299,22 @@ const dotsEl = document.getElementById('dots');
 const carouselWrap = document.getElementById('carouselWrap');
 const catBtns = document.querySelectorAll('.cat-btn');
 
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let shuffled = {};
+
 function getItems() {
-  return categories[currentCat] || [];
+  if (!shuffled[currentCat]) {
+    shuffled[currentCat] = shuffle(categories[currentCat] || []);
+  }
+  return shuffled[currentCat];
 }
 
 function createCard(item, isCurrent) {
@@ -333,10 +391,14 @@ const catDesc = document.getElementById('catDesc');
 function switchCat(cat) {
   currentCat = cat;
   current = 0;
+  // Reset shuffle for this category so order is random each visit
+  delete shuffled[cat];
   catBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.cat === cat);
   });
   catDesc.textContent = descriptions[cat] || '';
+  // Theme
+  document.body.classList.toggle('theme-zero', cat === 'empty');
   show(0);
 }
 
