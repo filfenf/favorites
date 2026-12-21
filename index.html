@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Избранное</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -201,8 +202,6 @@
     text-align: center;
     border: 1px solid #f0ebe3;
   }
-  body.theme-zero
-  body.theme-zero
   .review {
     font-family: Georgia, serif;
     font-size: 0.9rem;
@@ -311,15 +310,8 @@
     background: #1a1a1a;
     border-color: #333;
   }
-  body.theme-zero
   body.theme-zero .review {
     color: #ddd;
-  }
-  body.theme-zero .dot {
-    background: #444;
-  }
-  body.theme-zero .dot.active {
-    background: #c00;
   }
   body.theme-zero .hint {
     color: #666;
@@ -417,23 +409,36 @@ function getItems() {
   return shuffled[currentCat];
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function createCard(item, isCurrent) {
   if (!item) return '';
   const flippedClass = '';
+  const img = escapeHtml(item.img);
+  const title = escapeHtml(item.title);
+  const year = escapeHtml(item.year);
+  const review = escapeHtml(item.review || '');
   return `
     <div class="polaroid${flippedClass}" data-current="${isCurrent}">
       <div class="inner">
         <div class="front">
           <div class="photo-wrap">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async">
+            <img src="${img}" alt="${title}" loading="lazy" decoding="async">
           </div>
           <div class="caption">
-            <span class="title">${item.title}</span>
-            <span class="year">${item.year}</span>
+            <span class="title">${title}</span>
+            <span class="year">${year}</span>
           </div>
         </div>
         <div class="back">
-          <div class="review">${item.review || ''}</div>
+          <div class="review">${review}</div>
         </div>
       </div>
     </div>
@@ -445,7 +450,8 @@ function show(index) {
   if (items.length === 0) {
     carouselWrap.classList.add('hidden');
     emptyEl.classList.remove('hidden');
-    dotsEl.innerHTML = '';
+    const counterEl = document.getElementById('counter');
+    if (counterEl) counterEl.textContent = '';
     return;
   }
   carouselWrap.classList.remove('hidden');
